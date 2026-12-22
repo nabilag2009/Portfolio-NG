@@ -251,6 +251,26 @@ nav a{font-size:clamp(.69rem,.8vw,.82rem)}
 .content-cards li:hover{border-color:rgba(0,217,255,.55);transform:translateY(-2px);box-shadow:none}
 .content-cards li b{color:#8be9ff}
 @media(max-width:760px){.content-cards{grid-template-columns:1fr}.content-cards li{padding:18px!important}}
+/* Empilement explicite : une section par ligne, jamais en colonnes */
+.vertical-sections{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  gap:0;
+}
+.vertical-sections>section{
+  display:block!important;
+  flex:0 0 auto;
+  width:100%!important;
+  min-width:0;
+  margin:0!important;
+  padding:34px 0!important;
+}
+.vertical-sections>section+section{
+  border-top:1px solid var(--line);
+}
 /* Sections indépendantes : affichage vertical, chacune sur sa propre ligne */
 main.w>section#education,
 main.w>section#skills,
@@ -285,12 +305,16 @@ main.w>section#publications-section{
     <section id="projects"><h2 data-k="n3"></h2><div class="fil" id="fil"></div><div id="pro"></div></section>
   </div>
 
-  <section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
-  <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
-  <section id="languages"><h2 data-k="hl"></h2><p data-k="langs"></p></section>
+  <div class="vertical-sections vertical-sections--expertise">
+    <section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
+    <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
+    <section id="languages"><h2 data-k="hl"></h2><p data-k="langs"></p></section>
+  </div>
 
-  <section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
-  <section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
+  <div class="vertical-sections vertical-sections--research">
+    <section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
+    <section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
+  </div>
 
   <section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p>
     <form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form>
