@@ -251,6 +251,23 @@ nav a{font-size:clamp(.69rem,.8vw,.82rem)}
 .content-cards li:hover{border-color:rgba(0,217,255,.55);transform:translateY(-2px);box-shadow:none}
 .content-cards li b{color:#8be9ff}
 @media(max-width:760px){.content-cards{grid-template-columns:1fr}.content-cards li{padding:18px!important}}
+/* Sections indépendantes : affichage vertical, chacune sur sa propre ligne */
+main.w>section#education,
+main.w>section#skills,
+main.w>section#languages,
+main.w>section#press-section,
+main.w>section#publications-section{
+  display:block;
+  width:100%;
+  clear:both;
+  margin:0;
+  padding:34px 0;
+}
+main.w>section#skills,
+main.w>section#languages,
+main.w>section#publications-section{
+  border-top:1px solid var(--line);
+}
 </style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></head><body><a class="skip-link" href="#about">Aller au contenu</a><div id="bar" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
 <nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#languages" data-k="hl"></a><a href="#press-section" data-k="hm"></a><a href="#publications-section" data-k="hp"></a><a href="#contact" data-k="n4"></a>
 <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="it">Italiano</option></select></div></nav>
@@ -268,8 +285,8 @@ nav a{font-size:clamp(.69rem,.8vw,.82rem)}
     <section id="projects"><h2 data-k="n3"></h2><div class="fil" id="fil"></div><div id="pro"></div></section>
   </div>
 
-  <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
   <section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
+  <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
   <section id="languages"><h2 data-k="hl"></h2><p data-k="langs"></p></section>
 
   <section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
