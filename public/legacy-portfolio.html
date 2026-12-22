@@ -479,7 +479,7 @@ $("#pro").innerHTML=t.pro.map(([a,b,c])=>`<article><h3>${a}</h3><p>${b}</p><p cl
 $("#edu").innerHTML=t.edu.map(x=>`<p>${x}</p>`).join("");
 try{localStorage.setItem("lang",l)}catch(e){}}
 $("#lang").onchange=e=>set(e.target.value);
-const EMAILJS_CONFIG={serviceId:"",templateId:"",publicKey:""};
+const EMAILJS_CONFIG={serviceId:"service_b9rwm6m",templateId:"template_6mjwdvw",publicKey:"6qChMM0_aoXUCrANM"};
 function contactStatus(message,type){const box=$("#contact-status");box.textContent=message;box.className="contact-status is-"+type;box.hidden=false}
 $("#f").onsubmit=async e=>{
  e.preventDefault();
