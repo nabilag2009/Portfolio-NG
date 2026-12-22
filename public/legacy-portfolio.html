@@ -525,4 +525,47 @@ if(!still)requestAnimationFrame(draw)}
 addEventListener("resize",()=>{size();if(still)draw()});size();draw();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav a").forEach(a=>a.hash=="#"+e.target.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}),{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
-</script></body></html>
+</script>
+<script>
+/* Secours d'affichage : garde le portfolio lisible si le script principal rencontre une erreur. */
+(function(){
+  const $=s=>document.querySelector(s);
+  const fr={
+    n1:"Profil",n2:"Expérience",n3:"Projets",n4:"Me contacter",sub:"Docteure en informatique. Retail, wholesale, supply chain et solutions IA.",
+    hs:"Compétences",he:"Formation",hl:"Langues",hm:"Presse et médias",hp:"Publications scientifiques",
+    about:"Docteure en informatique, Data Scientist et AI Engineer, je transforme des problématiques métiers complexes en solutions d’IA opérationnelles. Plus de 7 ans d’expérience en recherche appliquée et en IA, dont 4 ans dans le retail, le wholesale et la supply chain : de la recherche à l’industrialisation et à l’intégration au système d’information.",
+    langs:"Français : courant. Arabe : courant. Anglais : capacité professionnelle complète. Japonais : JLPT N3 (certifié).",
+    contact_kicker:"ENTRONS EN CONTACT",contact_intro:"Parlons de vos projets, de vos idées et des opportunités de collaboration.",
+    contact_info_title:"Me contacter",contact_email_label:"E-mail",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"Téléphone professionnel",contact_social_title:"Retrouvez-moi aussi sur",
+    contact_name:"Votre nom",contact_email:"Votre adresse e-mail",contact_subject:"Objet",contact_message:"Votre message",contact_name_placeholder:"Votre nom",contact_email_placeholder:"vous@exemple.com",contact_subject_placeholder:"Comment puis-je vous aider ?",contact_message_placeholder:"Présentez-moi votre projet ou votre demande...",contact_send:"Envoyer le message"
+  };
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    const key=el.getAttribute("data-k");
+    if(!el.textContent.trim() && fr[key]) el.textContent=fr[key];
+  });
+  document.querySelectorAll("[data-p]").forEach(el=>{
+    const key=el.getAttribute("data-p");
+    if(!el.placeholder && fr[key]) el.placeholder=fr[key];
+  });
+  const jobs=[
+    ["Lead Data Scientist & AI Engineer","SEI, Groupe LKS, Bidart. Depuis septembre 2022","Solutions IA pour l’ERP AKOLADE® : prévision des ventes, moteur de prévision budgétaire (en cours), segmentation B2B, clustering de magasins, cadrage client et formations."],
+    ["Ingénieure de recherche","LIUPPA, UPPA, Anglet. Mai 2019 à septembre 2022","Explication automatique d’événements (IoT et documents) : ontologies, graphes de connaissances, API FastAPI, validation sur données réelles."],
+    ["Chargée d’enseignement en informatique","UPPA. Février 2020 à juin 2022","Cours, TD et TP d’algorithmique et de programmation en licence."],
+    ["Formatrice en informatique et Python","Masterkode, Casablanca. Septembre 2018 à mai 2019","Formations en Python, C++, HTML et CSS."]
+  ];
+  const projects=[
+    ["AKOLADE® FaaS : prévision de la demande","Prévision hiérarchique multi-niveaux, y compris pour les nouveaux produits sans historique (cold start).","Fiabilité passée de 50 % à 80 %, soit +30 points."],
+    ["AKOLADE® : budget des ventes et simulation (en cours)","Prévisions IA et scénarios what-if intégrés à l’ERP ; moteur Python relié à Java Spring Boot par API REST.","Aide à atteindre les objectifs commerciaux."],
+    ["Offre d’audit IA","Analyse des processus, gouvernance et conformité, priorisation des cas d’usage, feuille de route.","Participation à un audit dans une entreprise industrielle."],
+    ["Deux formations IA et Python","Pour un organisme public territorial : programme, supports, exercices et animation.","Acculturation à l’IA et montée en compétences."],
+    ["ISEE : explication intelligente d’événements","Recherche doctorale : données IoT, corpus documentaires, graphes de connaissances, prototype via API REST.","Prototype, quatre publications et une thèse."]
+  ];
+  const fillCards=(selector,items,job)=>{const el=$(selector);if(el&&!el.children.length)el.innerHTML=items.map(([a,b,c])=>job?'<article><h3>'+a+'</h3><small>'+b+'</small><p>'+c+'</p></article>':'<article><h3>'+a+'</h3><p>'+b+'</p><p class="res">'+c+'</p></article>').join("");};
+  fillCards("#jobs",jobs,true);fillCards("#pro",projects,false);
+  const edu=["Doctorat en informatique, UPPA, 2019–2022","Master recherche en science des données et Big Data, ENSIAS Rabat, 2016–2019","Licence en mathématiques et informatique, Université Hassan II Casablanca, 2013–2016"];
+  if($("#edu")&&!$("#edu").children.length)$("#edu").innerHTML=edu.map(x=>"<p>"+x+"</p>").join("");
+  const skills=["Data Science et IA : machine learning, deep learning, statistiques, séries temporelles, optimisation, explicabilité","Data Engineering : collecte, intégration, qualité des données, pipelines","IA et génie logiciel : architecture, backend, API REST, conteneurs, intégration SI","MLOps : industrialisation, orchestration, automatisation, suivi et cycle de vie des modèles","Conseil : retail, supply chain, ERP, prévision, planification, accompagnement client","Leadership : recherche appliquée, pilotage de projets IA, coordination, formation"];
+  if($("#skills-list")&&!$("#skills-list").children.length)$("#skills-list").innerHTML=skills.map(x=>"<p>"+x+"</p>").join("");
+})();
+</script>
+</body></html>
