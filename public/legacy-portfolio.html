@@ -243,6 +243,14 @@ nav a{font-size:clamp(.69rem,.8vw,.82rem)}
  nav a{font-size:.67rem}
 }
 
+/* Press and publications: restore the previous simple card presentation */
+.content-section{margin-top:40px!important}
+.content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;padding:0!important;margin:0!important;list-style:none}
+.content-cards li{position:static;display:block;min-width:0;min-height:0;margin:0;padding:20px 22px!important;border:1px solid rgba(139,233,255,.16);border-radius:4px 16px 16px 16px;background:linear-gradient(145deg,rgba(10,39,65,.72),rgba(7,20,35,.82));color:#c6e5f2;line-height:1.75;overflow-wrap:anywhere;box-shadow:none;transition:border-color .2s,transform .2s}
+.content-cards li:before{display:none}
+.content-cards li:hover{border-color:rgba(0,217,255,.55);transform:translateY(-2px);box-shadow:none}
+.content-cards li b{color:#8be9ff}
+@media(max-width:760px){.content-cards{grid-template-columns:1fr}.content-cards li{padding:18px!important}}
 </style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></head><body><a class="skip-link" href="#about">Aller au contenu</a><div id="bar" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
 <nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#languages" data-k="hl"></a><a href="#press-section" data-k="hm"></a><a href="#publications-section" data-k="hp"></a><a href="#contact" data-k="n4"></a>
 <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="it">Italiano</option></select></div></nav>
@@ -355,8 +363,8 @@ VoxLog|Nabila Guennouni nommée docteure et experte en IA chez SEI, éditeur de 
 FrenchWeb|Mention dans la rubrique des nominations : arrivée chez SEI Groupe LKS|2024`;
 const pubs=["ISEEapp: An Event Explanation Prototype bridging the gap between sensor network and document corpora data. 18th International Conference on Intelligent Environments (IE), 2022","ISEE: A heterogeneous information system for event explainability in smart connected environments. Internet of Things, Elsevier, 2021","A Novel Framework for Event Interpretation in a Heterogeneous Information System. MEDES, 2020","Interprétation d’événement dans un système d’information hétérogène. INFORSID, 2020"];
 const $=s=>document.querySelector(s);
-$("#press").innerHTML=press.split("\n").map(r=>{const[a,b,c]=r.split("|");return `<li class="press-card"><div class="press-card-top"><span class="press-source">${a}</span><span class="press-date">${c}</span></div><p class="press-headline">${b}</p><span class="press-tag">MEDIA COVERAGE</span></li>`}).join("");
-$("#pubs").innerHTML=pubs.map((p,i)=>`<li class="publication-card"><span class="publication-number">${String(i+1).padStart(2,"0")}</span><div class="publication-content"><span class="publication-tag">SCIENTIFIC RESEARCH</span><p class="publication-title">${p}</p></div><span class="publication-mark" aria-hidden="true">↗</span></li>`).join("");
+$("#press").innerHTML=press.split("\n").map(r=>{const[a,b,c]=r.split("|");return `<li><b>${a}</b>, ${b}, ${c}</li>`}).join("");
+$("#pubs").innerHTML=pubs.map(p=>`<li>${p}</li>`).join("");
 function set(l){if(!L[l])l="fr";const t=L[l];document.documentElement.lang=l;$("#lang").value=l;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t[e.dataset.k]);
 document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t[e.dataset.p]});
