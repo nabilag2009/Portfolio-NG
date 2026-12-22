@@ -365,7 +365,7 @@ details li{break-inside:avoid;line-height:1.65;margin-bottom:12px}
 <section><details><summary data-k="hm"></summary><ul id="press"></ul></details></section>
 <section><details><summary data-k="hp"></summary><ul id="pubs"></ul></details></section>
 <section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p><br>
-<form id="f"><label for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" autocomplete="name" required data-p="fn"><label for="ms" data-k="fs">Objet</label><input id="ms" name="subject" required data-p="fs"><label for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form></section>
+<form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -448,7 +448,7 @@ $("#press").innerHTML=press.split("\n").map(r=>{const[a,b,c]=r.split("|");return
 $("#pubs").innerHTML=pubs.map(li).join("");
 function set(l){if(!L[l])l="fr";const t=L[l];document.documentElement.lang=l;$("#lang").value=l;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t[e.dataset.k]);
-document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute("aria-label",t[e.dataset.p])});
+document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t[e.dataset.p]});
 $("#skills-list").innerHTML=t.skills.map(x=>`<p>${x}</p>`).join("");
 $("#jobs").innerHTML=t.jobs.map(([a,b,c])=>`<article><h3>${a}</h3><small>${b}</small><p>${c}</p></article>`).join("");
 $("#pro").innerHTML=t.pro.map(([a,b,c])=>`<article><h3>${a}</h3><p>${b}</p><p class="res">${c}</p></article>`).join("");
