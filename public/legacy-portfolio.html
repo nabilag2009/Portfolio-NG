@@ -111,6 +111,7 @@ h2{text-align:left;font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.04em;margi
 h2:after{margin:13px 0 0;width:54px;height:3px}
 section:hover h2:after{width:78px}
 main section>p{color:#cbbdc4}
+.about-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:30px;align-items:center}.about-layout>p{margin:0}.about-photo{margin:0;position:relative}.about-photo img{display:block;width:100%;height:330px;object-fit:cover;object-position:center 42%;border-radius:16px;border:1px solid rgba(0,217,255,.4);box-shadow:0 12px 36px rgba(0,0,0,.32),0 0 24px rgba(0,217,255,.1)}.about-photo figcaption{margin-top:8px;text-align:right;font-size:.72rem;color:#91aebe}.about-photo figcaption a{color:#8be9ff;text-decoration:none}.about-photo figcaption a:hover{text-decoration:underline}
 #jobs{border:0;border-left:1px solid rgba(237,83,96,.38);padding-left:26px}
 #jobs article{position:relative;margin:0 0 16px;padding:22px 24px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.075);border-radius:13px}
 #jobs article:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#00d9ff;left:-32px;top:30px;box-shadow:0 0 12px #00d9ff}
@@ -147,6 +148,7 @@ footer{color:#8e7c85;font-size:.82rem;padding:34px 20px 46px}
  header h1{font-size:clamp(2.8rem,13vw,4.4rem)}
  .eyebrow{font-size:.62rem;letter-spacing:.13em}
  main section{padding:30px 21px;margin-top:16px}
+ .about-layout{grid-template-columns:1fr;gap:20px}.about-photo{max-width:440px;width:100%;margin:0 auto}.about-photo img{height:300px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  #contact form{grid-template-columns:1fr}
  #contact textarea,form .btn{grid-column:1}
@@ -340,7 +342,7 @@ details li{break-inside:avoid;line-height:1.65;margin-bottom:12px}
 <header><div class="w"><div class="hero-copy"><p class="eyebrow">DATA SCIENCE · ARTIFICIAL INTELLIGENCE · APPLIED RESEARCH</p><h1>Nabila Guennouni</h1><p id="type">Lead Data Scientist & AI Engineer</p><p class="hero-sub" data-k="sub"></p><div class="hero-actions"><a class="btn primary" href="#projects" data-k="n3"></a><a class="btn secondary" href="#contact" data-k="n4"></a></div><p class="hero-location"><span></span> Bayonne, France <i>·</i> Available for professional opportunities</p></div><div class="hero-mark" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mark-core">NG<span>.</span></div><div class="mark-caption">AI / DATA</div></div></div></header>
 <main class="w">
 <div class="stats"><p><b>7+</b><span data-k="s1"></span></p><p><b>4</b><span data-k="s2"></span></p><p><b>+30</b><span data-k="s3"></span></p><p><b>4</b><span data-k="s4"></span></p></div>
-<section id="about"><h2 data-k="n1"></h2><p data-k="about"></p></section>
+<section id="about"><h2 data-k="n1"></h2><div class="about-layout"><p data-k="about"></p><figure class="about-photo"><img src="https://images.pexels.com/photos/16075752/pexels-photo-16075752/free-photo-of-woman-sitting-by-desktop-with-laptop.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="Femme travaillant sur un ordinateur portable, photographiée de dos sans visage visible" loading="lazy"><figcaption>Photo : <a href="https://www.pexels.com/photo/woman-sitting-by-desktop-with-laptop-16075752/" target="_blank" rel="noopener noreferrer">Czapp Árpád / Pexels</a></figcaption></figure></div></section>
 <section id="xp"><h2 data-k="n2"></h2><div id="jobs"></div></section>
 <section id="projects"><h2 data-k="n3"></h2><div class="fil" id="fil"></div><div id="pro"></div></section>
 <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p><br>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
