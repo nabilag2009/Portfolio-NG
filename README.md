@@ -25,3 +25,52 @@ Le portfolio est disponible en ligne à l’adresse suivante :
 ## À propos du projet
 
 Ce site est un projet personnel que je développe et fais évoluer afin de présenter mon profil professionnel de façon structurée et de maintenir un espace centralisé autour de mon parcours et de mes réalisations.
+
+# 🛠️ Technologies utilisées
+
+## Front-end
+
+- JavaScript
+
+## Frameworks / Librairies
+
+- React
+- TypeScript
+- Node.js
+- Bootstrap / TailwindCSS pour des effets
+
+## Outils
+
+- Git
+- GitHub
+- VS Code
+
+# ⚙️ Installation
+
+## Accéder au dossier
+
+```bash
+cd portfolio
+```
+
+## Installer les dépendances
+
+```bash
+npm install
+```
+
+## Lancer le projet
+
+```bash
+npm run dev
+```
+
+---
+
+# 🌐 Déploiement
+
+Le projet va être déployé sur :
+
+- Vercel
+- Netlify
+- GitHub Pages
