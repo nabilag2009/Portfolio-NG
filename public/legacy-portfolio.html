@@ -65,9 +65,8 @@ header{background:none}
 main section{margin-top:40px;padding:32px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(12,5,8,.6);transition:border-color .3s,box-shadow .3s}
 main section:hover{border-color:var(--accent);box-shadow:0 0 30px #00d9ff40}
 h2:after{transition:width .3s}section:hover h2:after{width:160px}
-.grid p,#pro article,#jobs article,#edu p,#press li,#pubs li{transition:transform .25s,border-color .25s,box-shadow .25s,color .25s}
+.grid p,#pro article,#jobs article,#edu p{transition:transform .25s,border-color .25s,box-shadow .25s,color .25s}
 .grid p:hover,#pro article:hover,#jobs article:hover,#edu p:hover{transform:translateY(-6px) scale(1.02);border-color:var(--accent);box-shadow:0 8px 24px #00d9ff55}
-#press li:hover,#pubs li:hover{transform:translateX(8px);color:var(--accent)}
 .btn,.fil button,nav a,input,textarea{transition:transform .2s,box-shadow .2s,color .2s,border-color .2s}
 .btn:hover,.fil button:hover{transform:translateY(-3px);box-shadow:0 0 18px #00d9ffaa}
 nav a:hover{color:var(--accent)}input:hover,textarea:hover{border-color:var(--accent)}
@@ -77,7 +76,7 @@ body{font-size:17px;line-height:1.7;--ink:#eee8ea}.w{max-width:900px}
 h2{font-size:1.8rem}h3{font-size:1.2rem;line-height:1.35;margin-bottom:4px}small{font-size:.92rem;color:#8be9ff}
 main p,main li{max-width:75ch}#contact>p{margin:auto}main section{margin-top:28px;background:rgba(12,5,8,.92);scroll-margin-top:20px}
 .grid p:hover,#pro article:hover,#jobs article:hover,#edu p:hover{transform:translateY(-2px);box-shadow:none}
-#press li:hover,#pubs li:hover{transform:none}main section:hover{box-shadow:none}
+main section:hover{box-shadow:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:center}
 .stats p{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(12,5,8,.92);line-height:1.35}
 .stats b{display:block;font-size:2rem;color:#00d9ff}
@@ -220,7 +219,6 @@ input,textarea{background:#081a2c!important;border-color:rgba(139,233,255,.22)!i
 input:focus,textarea:focus{border-color:#00d9ff!important;box-shadow:0 0 0 3px rgba(0,217,255,.14)!important}
 details{border-color:rgba(139,233,255,.18)!important;background:rgba(8,27,46,.55)!important}
 summary{color:#eafaff!important}
-#press li:hover,#pubs li:hover{color:#8be9ff!important}
 body::before,body::after{background:linear-gradient(180deg,transparent,rgba(0,217,255,.2) 18%,rgba(139,233,255,.95) 50%,rgba(0,217,255,.2) 82%,transparent)!important;box-shadow:0 0 16px rgba(0,217,255,.5)!important}
 
 
@@ -316,14 +314,6 @@ main section>p{font-size:clamp(1.05rem,1.6vw,1.24rem);line-height:1.95;color:#cd
 #edu p{padding:22px!important;margin:0!important;align-self:stretch;border:1px solid rgba(139,233,255,.14)!important;border-radius:3px 14px 14px 14px!important;background:rgba(10,36,58,.42)!important;line-height:1.7}
 #education{margin-top:100px!important}
 main section:has(#edu)+section{margin-top:90px!important}
-main section:has(details){border-top:1px solid rgba(139,233,255,.12)!important;padding-top:22px!important;margin-top:40px!important}
-details{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important}
-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px;font-size:1.18rem!important}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"＋";color:#00d9ff;font-size:1.4rem}
-details[open] summary:after{content:"−"}
-details ul{padding:14px 0 0 22px!important;columns:2;column-gap:36px}
-details li{break-inside:avoid;line-height:1.65;margin-bottom:12px}
 #contact{margin-top:110px!important;padding:38px clamp(22px,4vw,46px)!important;border:1px solid rgba(0,217,255,.3)!important;border-radius:4px 26px 26px 26px!important;background:radial-gradient(ellipse at 100% 0,rgba(0,217,255,.13),transparent 45%),linear-gradient(135deg,rgba(11,43,69,.85),rgba(6,19,33,.88))!important}
 #contact>h2{font-size:clamp(2.2rem,4vw,3.2rem)!important}
 #contact>p{max-width:none!important;line-height:2!important}
@@ -343,13 +333,19 @@ details li{break-inside:avoid;line-height:1.65;margin-bottom:12px}
  #pro article:first-child{padding:26px!important}
  .grid{grid-template-columns:1fr!important}
  #edu{grid-template-columns:1fr}
- details ul{columns:1}
- #contact{padding:28px 20px!important}
+  #contact{padding:28px 20px!important}
 }
 @media(prefers-reduced-motion:no-preference){
  main section{animation:sectionIn .7s both;animation-timeline:view();animation-range:entry 0% entry 18%}
  @keyframes sectionIn{from{opacity:.55;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 }
+/* Press coverage and scientific publications: always-visible cards */
+.content-section{margin-top:40px!important}
+.content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;padding:0!important;list-style:none}
+.content-cards li{min-width:0;margin:0;padding:20px 22px;border:1px solid rgba(139,233,255,.16);border-radius:4px 16px 16px 16px;background:linear-gradient(145deg,rgba(10,39,65,.72),rgba(7,20,35,.82));color:#c6e5f2;line-height:1.75;overflow-wrap:anywhere;transition:border-color .2s,transform .2s}
+.content-cards li:hover{border-color:rgba(0,217,255,.55);transform:translateY(-2px)}
+.content-cards li b{color:#8be9ff}
+@media(max-width:760px){.content-cards{grid-template-columns:1fr}.content-cards li{padding:18px}}
 </style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></head><body><a class="skip-link" href="#about">Aller au contenu</a><div id="bar" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
 <nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#contact" data-k="n4"></a>
 <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="it">Italiano</option></select></div></nav>
@@ -362,8 +358,8 @@ details li{break-inside:avoid;line-height:1.65;margin-bottom:12px}
 <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p><br>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
 <section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
 <section><h2 data-k="hl"></h2><p data-k="langs"></p></section>
-<section><details><summary data-k="hm"></summary><ul id="press"></ul></details></section>
-<section><details><summary data-k="hp"></summary><ul id="pubs"></ul></details></section>
+<section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
+<section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
 <section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p><br>
 <form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form></section>
 </main>
