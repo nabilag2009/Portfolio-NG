@@ -202,22 +202,81 @@ input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 
  .press-card:hover,.publication-card:hover,#jobs article:hover,#pro article:hover,.btn:hover{transform:none}
 }
 
+
+/* Page architecture: thematic groups and consistent section rhythm */
+main.w{padding-top:8px}
+.page-group{display:grid;min-width:0;gap:clamp(34px,5vw,62px);margin-top:clamp(48px,7vw,86px);padding:clamp(24px,3.8vw,42px);border:1px solid rgba(139,233,255,.105);border-radius:24px;background:linear-gradient(145deg,rgba(10,30,49,.46),rgba(7,17,31,.18))}
+.page-group>section{min-width:0;margin:0;padding:0;border:0}
+.page-group>section>h2{margin-bottom:24px}
+.page-group--profile{margin-top:28px;padding:clamp(24px,4vw,44px);background:radial-gradient(ellipse at 92% 10%,rgba(0,217,255,.07),transparent 40%),linear-gradient(145deg,rgba(12,37,59,.58),rgba(7,17,31,.25))}
+.page-group--career{grid-template-columns:1fr}
+.page-group--expertise{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:clamp(28px,4vw,54px);row-gap:38px}
+.page-group--expertise #languages{grid-column:1/-1;padding-top:26px;border-top:1px solid var(--line)}
+.page-group--research{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(24px,3vw,38px)}
+.page-group--research .content-section{margin:0;padding:0;border:0}
+.page-group--research .content-cards{grid-template-columns:1fr}
+.page-group--contact{padding:0;border:0;background:none}
+.page-group--contact #contact{margin:0}
+nav .w{justify-content:flex-start;gap:8px clamp(10px,1.5vw,20px)}
+nav a{font-size:clamp(.69rem,.8vw,.82rem)}
+@media(max-width:900px){
+ .page-group{padding:26px}
+ .page-group--expertise{grid-template-columns:1fr 1fr}
+ .page-group--research{grid-template-columns:1fr}
+ .page-group--research .content-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav .w{justify-content:center}
+}
+@media(max-width:760px){
+ .page-group{gap:38px;margin-top:48px;padding:22px 18px;border-radius:18px}
+ .page-group--profile{margin-top:24px;padding:22px 18px}
+ .page-group--expertise{grid-template-columns:1fr;gap:34px}
+ .page-group--expertise #languages{grid-column:auto}
+ .page-group--research{grid-template-columns:1fr;gap:42px}
+ .page-group--research .content-cards{grid-template-columns:1fr}
+ .page-group--contact{padding:0}
+ nav .w{gap:6px 11px}
+ nav a{font-size:.72rem}
+}
+@media(max-width:430px){
+ .page-group{padding:18px 14px}
+ .page-group--profile{padding:18px 14px}
+ nav a{font-size:.67rem}
+}
+
 </style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></head><body><a class="skip-link" href="#about">Aller au contenu</a><div id="bar" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
-<nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#contact" data-k="n4"></a>
+<nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#languages" data-k="hl"></a><a href="#press-section" data-k="hm"></a><a href="#publications-section" data-k="hp"></a><a href="#contact" data-k="n4"></a>
 <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="it">Italiano</option></select></div></nav>
 <header><div class="w"><div class="hero-copy"><p class="eyebrow">DATA SCIENCE · ARTIFICIAL INTELLIGENCE · APPLIED RESEARCH</p><h1>Nabila Guennouni</h1><p id="type">Lead Data Scientist & AI Engineer</p><p class="hero-sub" data-k="sub"></p><div class="hero-actions"><a class="btn primary" href="#projects" data-k="n3"></a><a class="btn secondary" href="#contact" data-k="n4"></a></div><p class="hero-location"><span></span> Bayonne, France <i>·</i> Available for professional opportunities</p></div><div class="hero-mark" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mark-core">NG<span>.</span></div><div class="mark-caption">AI / DATA</div></div></div></header>
 <main class="w">
-<div class="stats"><p><b>7+</b><span data-k="s1"></span></p><p><b>4</b><span data-k="s2"></span></p><p><b>+30</b><span data-k="s3"></span></p><p><b>4</b><span data-k="s4"></span></p></div>
-<section id="about"><h2 data-k="n1"></h2><div class="about-layout"><p data-k="about"></p><figure class="about-photo"><img src="https://images.pexels.com/photos/16075752/pexels-photo-16075752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260" alt="Femme travaillant sur un ordinateur portable, photographiée de dos sans visage visible" loading="lazy"><figcaption>Photo : <a href="https://www.pexels.com/photo/woman-sitting-by-desktop-with-laptop-16075752/" target="_blank" rel="noopener noreferrer">Czapp Árpád / Pexels</a></figcaption></figure></div></section>
-<section id="xp"><h2 data-k="n2"></h2><div id="jobs"></div></section>
-<section id="projects"><h2 data-k="n3"></h2><div class="fil" id="fil"></div><div id="pro"></div></section>
-<section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p><br>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
-<section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
-<section><h2 data-k="hl"></h2><p data-k="langs"></p></section>
-<section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
-<section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
-<section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p><br>
-<form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form></section>
+  <div class="stats" aria-label="Repères clés">
+    <p><b>7+</b><span data-k="s1"></span></p><p><b>4</b><span data-k="s2"></span></p><p><b>+30</b><span data-k="s3"></span></p><p><b>4</b><span data-k="s4"></span></p>
+  </div>
+
+  <div class="page-group page-group--profile">
+    <section id="about"><h2 data-k="n1"></h2><div class="about-layout"><p data-k="about"></p><figure class="about-photo"><img src="https://images.pexels.com/photos/16075752/pexels-photo-16075752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260" alt="Femme travaillant sur un ordinateur portable, photographiée de dos sans visage visible" loading="lazy"><figcaption>Photo : <a href="https://www.pexels.com/photo/woman-sitting-by-desktop-with-laptop-16075752/" target="_blank" rel="noopener noreferrer">Czapp Árpád / Pexels</a></figcaption></figure></div></section>
+  </div>
+
+  <div class="page-group page-group--career">
+    <section id="xp"><h2 data-k="n2"></h2><div id="jobs"></div></section>
+    <section id="projects"><h2 data-k="n3"></h2><div class="fil" id="fil"></div><div id="pro"></div></section>
+  </div>
+
+  <div class="page-group page-group--expertise">
+    <section id="skills"><h2 data-k="hs"></h2><div class="grid" id="skills-list"></div><p>Python, SQL, Oracle, FastAPI, Docker, MLflow, Apache Airflow, Git, Java Spring Boot (integration)</p></section>
+    <section id="education"><h2 data-k="he"></h2><div id="edu"></div></section>
+    <section id="languages"><h2 data-k="hl"></h2><p data-k="langs"></p></section>
+  </div>
+
+  <div class="page-group page-group--research">
+    <section id="press-section" class="content-section"><h2 data-k="hm"></h2><ul id="press" class="content-cards"></ul></section>
+    <section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
+  </div>
+
+  <div class="page-group page-group--contact">
+    <section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p>
+      <form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form>
+    </section>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
