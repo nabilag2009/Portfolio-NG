@@ -339,13 +339,28 @@ main section:has(#edu)+section{margin-top:90px!important}
  main section{animation:sectionIn .7s both;animation-timeline:view();animation-range:entry 0% entry 18%}
  @keyframes sectionIn{from{opacity:.55;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 }
-/* Press coverage and scientific publications: always-visible cards */
-.content-section{margin-top:40px!important}
-.content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;padding:0!important;list-style:none}
-.content-cards li{min-width:0;margin:0;padding:20px 22px;border:1px solid rgba(139,233,255,.16);border-radius:4px 16px 16px 16px;background:linear-gradient(145deg,rgba(10,39,65,.72),rgba(7,20,35,.82));color:#c6e5f2;line-height:1.75;overflow-wrap:anywhere;transition:border-color .2s,transform .2s}
-.content-cards li:hover{border-color:rgba(0,217,255,.55);transform:translateY(-2px)}
-.content-cards li b{color:#8be9ff}
-@media(max-width:760px){.content-cards{grid-template-columns:1fr}.content-cards li{padding:18px}}
+/* Distinct editorial layouts for press coverage and research publications */
+.content-section{position:relative;margin-top:clamp(54px,8vw,100px)!important;padding-top:30px!important;border-top:1px solid rgba(139,233,255,.16)}
+.content-section>h2{display:flex;align-items:center;gap:14px;margin-bottom:26px!important}
+.content-section>h2:before{content:"";display:inline-block;width:5px;height:30px;flex:0 0 5px;border-radius:8px;background:linear-gradient(180deg,#00d9ff,#2979ff);box-shadow:0 0 18px rgba(0,217,255,.35)}
+.content-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0!important;margin:0!important;list-style:none}
+.content-cards li{min-width:0;margin:0;overflow-wrap:anywhere}
+.press-card{position:relative;display:flex;min-height:190px;flex-direction:column;justify-content:space-between;gap:18px;padding:23px 24px!important;border:1px solid rgba(139,233,255,.17);border-radius:5px 18px 18px 18px;background:linear-gradient(145deg,rgba(14,48,77,.78),rgba(7,17,31,.96));box-shadow:0 10px 28px rgba(0,0,0,.14);transition:transform .25s,border-color .25s,box-shadow .25s}
+.press-card:before{position:absolute;inset:0 auto 0 0;width:3px;border-radius:5px 0 0 18px;background:linear-gradient(180deg,#00d9ff,#2979ff);content:""}
+.press-card:hover,.publication-card:hover{transform:translateY(-4px);border-color:rgba(0,217,255,.55);box-shadow:0 16px 34px rgba(0,0,0,.24),0 0 22px rgba(0,217,255,.07)}
+.press-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.press-source{color:#8be9ff;font-size:.88rem;font-weight:700;letter-spacing:.045em}
+.press-date{padding:4px 9px;border:1px solid rgba(139,233,255,.2);border-radius:999px;color:#a8c9dc;font-size:.72rem;white-space:nowrap}
+.press-headline{margin:0!important;color:#edf8ff;font-size:1rem;font-weight:600;line-height:1.55}
+.press-tag,.publication-tag{color:#00d9ff;font-size:.64rem;font-weight:700;letter-spacing:.16em}
+.publication-card{position:relative;display:flex;align-items:flex-start;gap:18px;padding:24px!important;border:1px solid rgba(139,233,255,.17);border-radius:5px 18px 18px 18px;background:linear-gradient(145deg,rgba(10,39,65,.72),rgba(7,20,35,.96));box-shadow:0 10px 28px rgba(0,0,0,.14);transition:transform .25s,border-color .25s,box-shadow .25s}
+.publication-number{flex:0 0 auto;color:rgba(0,217,255,.72);font-size:1.7rem;font-weight:700;line-height:1}
+.publication-content{min-width:0;flex:1}
+.publication-tag{display:block;margin-bottom:12px}
+.publication-title{margin:0!important;color:#e4f2fb;font-size:.94rem;line-height:1.75}
+.publication-mark{color:rgba(139,233,255,.65);font-size:1.15rem;line-height:1}
+@media(max-width:760px){.content-section{margin-top:52px!important;padding-top:24px!important}.content-cards{grid-template-columns:1fr;gap:13px}.press-card{min-height:0;padding:20px!important}.publication-card{padding:20px!important;gap:14px}.publication-number{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.press-card,.publication-card{transition:none}.press-card:hover,.publication-card:hover{transform:none}}
 </style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></head><body><a class="skip-link" href="#about">Aller au contenu</a><div id="bar" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
 <nav aria-label="Navigation principale"><div class="w"><a href="#about" data-k="n1"></a><a href="#xp" data-k="n2"></a><a href="#projects" data-k="n3"></a><a href="#skills" data-k="hs"></a><a href="#education" data-k="he"></a><a href="#contact" data-k="n4"></a>
 <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="it">Italiano</option></select></div></nav>
@@ -439,9 +454,9 @@ L’ADN Data|SEI mise sur une jeune docteure en IA pour répondre aux problémat
 VoxLog|Nabila Guennouni nommée docteure et experte en IA chez SEI, éditeur de logiciels de supply chain|22/02/2024
 FrenchWeb|Mention dans la rubrique des nominations : arrivée chez SEI Groupe LKS|2024`;
 const pubs=["ISEEapp: An Event Explanation Prototype bridging the gap between sensor network and document corpora data. 18th International Conference on Intelligent Environments (IE), 2022","ISEE: A heterogeneous information system for event explainability in smart connected environments. Internet of Things, Elsevier, 2021","A Novel Framework for Event Interpretation in a Heterogeneous Information System. MEDES, 2020","Interprétation d’événement dans un système d’information hétérogène. INFORSID, 2020"];
-const $=s=>document.querySelector(s),li=x=>`<li>${x}</li>`;
-$("#press").innerHTML=press.split("\n").map(r=>{const[a,b,c]=r.split("|");return li(`<b>${a}</b>, ${b}, ${c}`)}).join("");
-$("#pubs").innerHTML=pubs.map(li).join("");
+const $=s=>document.querySelector(s);
+$("#press").innerHTML=press.split("\n").map(r=>{const[a,b,c]=r.split("|");return `<li class="press-card"><div class="press-card-top"><span class="press-source">${a}</span><span class="press-date">${c}</span></div><p class="press-headline">${b}</p><span class="press-tag">MEDIA COVERAGE</span></li>`}).join("");
+$("#pubs").innerHTML=pubs.map((p,i)=>`<li class="publication-card"><span class="publication-number">${String(i+1).padStart(2,"0")}</span><div class="publication-content"><span class="publication-tag">SCIENTIFIC RESEARCH</span><p class="publication-title">${p}</p></div><span class="publication-mark" aria-hidden="true">↗</span></li>`).join("");
 function set(l){if(!L[l])l="fr";const t=L[l];document.documentElement.lang=l;$("#lang").value=l;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t[e.dataset.k]);
 document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t[e.dataset.p]});
