@@ -116,18 +116,55 @@ main section>p{max-width:78ch;margin:0;color:#c6e0ed}
 .publication-tag{display:block;margin-bottom:12px}
 .publication-title{margin:0;color:#e4f2fb;font-size:.94rem;line-height:1.75}
 .publication-mark{color:rgba(139,233,255,.65);font-size:1.15rem;line-height:1}
-#contact{margin-top:100px;padding:clamp(26px,4vw,46px);border:1px solid rgba(0,217,255,.28);border-radius:5px 24px 24px 24px;background:radial-gradient(ellipse at 100% 0,rgba(0,217,255,.12),transparent 45%),linear-gradient(135deg,rgba(11,43,69,.82),rgba(6,19,33,.9))}
-#contact>h2{font-size:clamp(2rem,4vw,3rem)}
-#contact>p{max-width:none;line-height:2.1}
-#contact>p a{color:var(--ice);text-decoration:none}
-#contact>p a:hover{text-decoration:underline}
-#contact form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px;margin:26px 0 0;padding:22px;border:1px solid rgba(139,233,255,.14);border-radius:14px;background:rgba(3,15,27,.42)}
-#contact label{grid-column:span 1;color:#cde4ef;font-size:.84rem;font-weight:650}
-#contact label[for="tx"]{grid-column:1/-1}
-input,textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid rgba(139,233,255,.2);border-radius:9px;background:#081827;color:#f3fbff;font-size:.92rem}
-input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,217,255,.12)}
-#contact textarea{grid-column:1/-1;resize:vertical}
-#contact form .btn{grid-column:1/-1;justify-self:start;margin-top:6px;border:0;cursor:pointer}
+#contact{margin-top:100px;padding:clamp(28px,5vw,58px);border:1px solid rgba(0,217,255,.28);border-radius:5px 26px 26px 26px;background:radial-gradient(ellipse at 100% 0,rgba(0,217,255,.13),transparent 42%),linear-gradient(135deg,rgba(11,43,69,.86),rgba(6,19,33,.94));box-shadow:0 24px 70px rgba(0,0,0,.2);overflow:hidden}
+#contact .contact-heading{text-align:center;margin:0 auto 48px}
+#contact .contact-kicker{margin:0 0 12px;color:var(--ice);font-size:.7rem;font-weight:800;letter-spacing:.22em}
+#contact .contact-heading>h2{justify-content:center;margin:0 0 12px;font-size:clamp(2.2rem,4.5vw,3.2rem)}
+#contact .contact-heading>h2:before{display:none}
+#contact .contact-intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:1rem;line-height:1.75}
+#contact .contact-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,54px);align-items:start}
+#contact .contact-info h3{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:#f2fbff;font-size:1.35rem}
+#contact .contact-info h3 svg{width:25px;height:25px;color:var(--cyan);flex:0 0 auto}
+#contact .contact-methods{display:grid;gap:13px}
+#contact .contact-method{position:relative;display:flex;align-items:center;gap:16px;min-width:0;padding:17px;border:1px solid rgba(139,233,255,.13);border-radius:14px;background:rgba(15,35,55,.62);text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+#contact .contact-method:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(41,121,255,.08),rgba(0,217,255,.04));opacity:0;transition:opacity .25s}
+#contact .contact-method:hover{transform:translateX(5px);border-color:rgba(0,217,255,.48);background:rgba(15,43,66,.86);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+#contact .contact-method:hover:after{opacity:1}
+#contact .contact-icon{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#087fba,var(--cyan));color:white;box-shadow:0 8px 22px rgba(0,153,255,.2)}
+#contact .contact-icon svg{width:22px;height:22px}
+#contact .contact-method-copy{position:relative;z-index:1;display:grid;gap:4px;min-width:0}
+#contact .contact-method-copy small{color:#9db9ca;font-size:.78rem}
+#contact .contact-method-copy strong{color:#f2fbff;font-size:.94rem;overflow-wrap:anywhere;transition:color .2s}
+#contact .contact-method:hover strong{color:var(--ice)}
+#contact .contact-socials{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+#contact .contact-socials h4{margin:0 0 14px;color:#f2fbff;font-size:.98rem}
+#contact .contact-social-links{display:flex;gap:12px}
+#contact .contact-social-links a{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(139,233,255,.16);border-radius:12px;background:rgba(15,35,55,.62);color:#a9c5d6;transition:transform .2s,border-color .2s,color .2s,box-shadow .2s}
+#contact .contact-social-links a:hover{transform:translateY(-4px);border-color:var(--cyan);color:var(--cyan);box-shadow:0 8px 24px rgba(0,217,255,.12)}
+#contact .contact-social-links svg{width:21px;height:21px;fill:currentColor}
+#contact .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:0;padding:25px;border:1px solid rgba(139,233,255,.15);border-radius:16px;background:rgba(3,15,27,.48);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+#contact .contact-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+#contact .contact-field--full{grid-column:1/-1}
+#contact .contact-form label{color:#d5eaf4;font-size:.84rem;font-weight:700}
+#contact .contact-form input,#contact .contact-form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid rgba(139,233,255,.18);border-radius:10px;background:rgba(8,24,39,.9);color:#f3fbff;font-size:.92rem;transition:border-color .2s,box-shadow .2s,background .2s}
+#contact .contact-form input::placeholder,#contact .contact-form textarea::placeholder{color:#718b9c}
+#contact .contact-form input:focus,#contact .contact-form textarea:focus{outline:none;border-color:var(--cyan);background:#0a2033;box-shadow:0 0 0 3px rgba(0,217,255,.13)}
+#contact .contact-form textarea{min-height:145px;resize:vertical}
+#contact .contact-submit{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:52px;margin-top:3px;border:0;border-radius:11px;background:linear-gradient(110deg,var(--blue),#087fba,var(--cyan));color:#031321;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,153,255,.2);transition:transform .2s,box-shadow .2s,opacity .2s}
+#contact .contact-submit:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,217,255,.28)}
+#contact .contact-submit:disabled{opacity:.62;cursor:wait;transform:none}
+#contact .contact-submit svg{width:19px;height:19px;transition:transform .2s}
+#contact .contact-submit:hover svg{transform:translate(2px,-2px)}
+#contact .contact-status{grid-column:1/-1;margin:0;padding:13px 15px;border:1px solid;border-radius:10px;font-size:.88rem;line-height:1.6}
+#contact .contact-status[hidden]{display:none}
+#contact .contact-status.is-success{border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.08);color:#86efac}
+#contact .contact-status.is-error{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08);color:#fca5a5}
+#contact .contact-status.is-info{border-color:rgba(0,217,255,.25);background:rgba(0,217,255,.06);color:var(--ice)}
+#contact .contact-method,#contact .contact-form{animation:contact-enter .7s cubic-bezier(.16,1,.3,1) both}
+#contact .contact-method:nth-child(2){animation-delay:.1s}#contact .contact-method:nth-child(3){animation-delay:.2s}#contact .contact-method:nth-child(4){animation-delay:.3s}
+@keyframes contact-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#contact .contact-layout{grid-template-columns:1fr;gap:34px}#contact .contact-heading{margin-bottom:34px}}
+@media(max-width:520px){#contact{padding:25px 17px}#contact .contact-form{grid-template-columns:1fr;padding:17px}#contact .contact-field--full{grid-column:1}#contact .contact-submit,#contact .contact-status{grid-column:1}#contact .contact-method{padding:14px}#contact .contact-icon{flex-basis:44px;width:44px;height:44px}}
 .site-footer{position:relative;z-index:1;margin-top:90px;padding:55px 24px 35px;border-top:1px solid var(--line);background:rgba(4,13,24,.62);text-align:center}
 .footer-inner{width:min(760px,100%);margin-inline:auto}
 .footer-kicker{margin:0 0 10px;color:var(--ice);font-size:.68rem;font-weight:800;letter-spacing:.2em}
@@ -316,8 +353,35 @@ main.w>section#publications-section{
     <section id="publications-section" class="content-section"><h2 data-k="hp"></h2><ul id="pubs" class="content-cards"></ul></section>
   </div>
 
-  <section id="contact"><h2 data-k="n4"></h2><p><a href="mailto:nabila.guennouni2016@gmail.com">nabila.guennouni2016@gmail.com</a><br><a href="tel:+33559580000">+33 5 59 58 00 00 (SEI Groupe LKS)</a><br><a href="https://linkedin.com/in/nabilaguennouni">LinkedIn</a><br>Bayonne, France</p>
-    <form id="f"><label id="label-nm" for="nm" data-k="fn">Votre nom</label><input id="nm" name="name" type="text" autocomplete="name" aria-labelledby="label-nm" required data-p="fn"><label id="label-ms" for="ms" data-k="fs">Objet</label><input id="ms" name="subject" type="text" aria-labelledby="label-ms" required data-p="fs"><label id="label-tx" for="tx" data-k="fm">Votre message</label><textarea id="tx" name="message" rows="5" aria-labelledby="label-tx" required data-p="fm"></textarea><button class="btn" type="submit" data-k="send"></button></form>
+  <section id="contact">
+    <div class="contact-heading">
+      <p class="contact-kicker" data-k="contact_kicker"></p>
+      <h2 data-k="n4"></h2>
+      <p class="contact-intro" data-k="contact_intro"></p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-k="contact_info_title"></span></h3>
+        <div class="contact-methods">
+          <a class="contact-method" href="mailto:nabila.guennouni2016@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="contact-method-copy"><small data-k="contact_email_label"></small><strong>nabila.guennouni2016@gmail.com</strong></span></a>
+          <a class="contact-method" href="https://www.linkedin.com/in/nabilaguennouni/" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.22 0Z"/></svg></span><span class="contact-method-copy"><small data-k="contact_linkedin_label"></small><strong>linkedin.com/in/nabilaguennouni</strong></span></a>
+          <a class="contact-method" href="https://github.com/nabilag2009" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.07 3.36 1.48.1-.72.39-1.21.7-1.49-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span><span class="contact-method-copy"><small data-k="contact_github_label"></small><strong>github.com/nabilag2009</strong></span></a>
+          <a class="contact-method" href="tel:+33559580000"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="contact-method-copy"><small data-k="contact_phone_label"></small><strong>+33 5 59 58 00 00 · SEI Groupe LKS</strong></span></a>
+        </div>
+        <div class="contact-socials"><h4 data-k="contact_social_title"></h4><div class="contact-social-links">
+          <a href="https://www.linkedin.com/in/nabilaguennouni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.22 0Z"/></svg></a>
+          <a href="https://github.com/nabilag2009" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.07 3.36 1.48.1-.72.39-1.21.7-1.49-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+        </div></div>
+      </div>
+      <form id="f" class="contact-form">
+        <div class="contact-field"><label id="label-nm" for="nm" data-k="contact_name"></label><input id="nm" name="name" type="text" autocomplete="name" required data-p="contact_name_placeholder"></div>
+        <div class="contact-field"><label id="label-em" for="em" data-k="contact_email"></label><input id="em" name="email" type="email" autocomplete="email" required data-p="contact_email_placeholder"></div>
+        <div class="contact-field contact-field--full"><label id="label-ms" for="ms" data-k="contact_subject"></label><input id="ms" name="subject" type="text" required data-p="contact_subject_placeholder"></div>
+        <div class="contact-field contact-field--full"><label id="label-tx" for="tx" data-k="contact_message"></label><textarea id="tx" name="message" rows="5" required data-p="contact_message_placeholder"></textarea></div>
+        <button class="contact-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg><span data-submit-text data-k="contact_send"></span></button>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
   </section>
 </main>
 <footer class="site-footer">
@@ -381,6 +445,13 @@ pro:[["AKOLADE® FaaS: previsione della domanda","Previsione gerarchica multiliv
 edu:["Dottorato in Informatica, UPPA, 2019–2022","Master di ricerca in Data Science e Big Data, ENSIAS Rabat, 2016–2019","Laurea in Matematica e Informatica, Università Hassan II di Casablanca, 2013–2016"]}};
 const G={"fr": {"ln": "Nom", "lo": "Métier", "lc": "Entreprise", "ll": "Base", "ly": "Expérience", "lp": "Publications", "lq": "Quête en cours", "lqt": "Budget des ventes assisté par IA", "lqd": "Simuler des scénarios et atteindre les objectifs commerciaux dans l’ERP AKOLADE®.", "lyv": "7 ans et +"}, "en": {"ln": "Name", "lo": "Occupation", "lc": "Company", "ll": "Location", "ly": "Experience", "lp": "Publications", "lq": "Active quest", "lqt": "AI-driven sales budgeting", "lqd": "Simulate scenarios and reach sales targets inside the AKOLADE® ERP.", "lyv": "7+ years"}, "ja": {"ln": "名前", "lo": "職業", "lc": "会社", "ll": "拠点", "ly": "経験", "lp": "論文", "lq": "進行中のクエスト", "lqt": "AIによる販売予算策定", "lqd": "ERP「AKOLADE®」上でシナリオを試し、販売目標の達成を支援する。", "lyv": "7年以上"}, "es": {"ln": "Nombre", "lo": "Profesión", "lc": "Empresa", "ll": "Ubicación", "ly": "Experiencia", "lp": "Publicaciones", "lq": "Misión activa", "lqt": "Presupuesto de ventas con IA", "lqd": "Simular escenarios y alcanzar los objetivos comerciales en el ERP AKOLADE®.", "lyv": "Más de 7 años"}, "it": {"ln": "Nome", "lo": "Professione", "lc": "Azienda", "ll": "Sede", "ly": "Esperienza", "lp": "Pubblicazioni", "lq": "Missione attiva", "lqt": "Budget vendite con IA", "lqd": "Simulare scenari e raggiungere gli obiettivi commerciali nell’ERP AKOLADE®.", "lyv": "Oltre 7 anni"}};for(const l in G)Object.assign(L[l],G[l]);
 const Z={"fr": {"s1": "ans en recherche appliquée et IA", "s2": "ans en retail et supply chain", "s3": "points de fiabilité des prévisions", "s4": "publications scientifiques"}, "en": {"s1": "years in applied research and AI", "s2": "years in retail and supply chain", "s3": "points of forecast reliability", "s4": "scientific publications"}, "ja": {"s1": "年以上の応用研究・AI経験", "s2": "年の小売・サプライチェーン経験", "s3": "ポイントの予測信頼性向上", "s4": "本の学術論文"}, "es": {"s1": "años en investigación aplicada e IA", "s2": "años en retail y cadena de suministro", "s3": "puntos de fiabilidad en previsiones", "s4": "publicaciones científicas"}, "it": {"s1": "anni in ricerca applicata e IA", "s2": "anni in retail e supply chain", "s3": "punti di affidabilità delle previsioni", "s4": "pubblicazioni scientifiche"}};for(const l in Z)Object.assign(L[l],Z[l]);
+const CONTACT_TEXT={
+fr:{contact_kicker:"ENTRONS EN CONTACT",contact_intro:"Parlons de vos projets, de vos idées et des opportunités de collaboration.",contact_info_title:"Me contacter",contact_email_label:"E-mail",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"Téléphone professionnel",contact_social_title:"Retrouvez-moi aussi sur",contact_name:"Votre nom",contact_email:"Votre adresse e-mail",contact_subject:"Objet",contact_message:"Votre message",contact_name_placeholder:"Votre nom",contact_email_placeholder:"vous@exemple.com",contact_subject_placeholder:"Comment puis-je vous aider ?",contact_message_placeholder:"Présentez-moi votre projet ou votre demande...",contact_send:"Envoyer le message",contact_sending:"Envoi en cours...",contact_success:"Votre message a bien été envoyé. Merci pour votre prise de contact !",contact_error:"L’envoi a échoué. Vérifiez votre connexion puis réessayez, ou contactez-moi directement par e-mail.",contact_config_error:"La connexion EmailJS n’est pas encore configurée. Vous pouvez me contacter directement par e-mail."},
+en:{contact_kicker:"LET'S CONNECT",contact_intro:"Let’s talk about your projects, ideas and potential collaborations.",contact_info_title:"Get in touch",contact_email_label:"Email",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"Business phone",contact_social_title:"Find me on",contact_name:"Your name",contact_email:"Your email address",contact_subject:"Subject",contact_message:"Your message",contact_name_placeholder:"Your name",contact_email_placeholder:"you@example.com",contact_subject_placeholder:"How can I help you?",contact_message_placeholder:"Tell me about your project or request...",contact_send:"Send message",contact_sending:"Sending...",contact_success:"Your message has been sent successfully. Thank you for reaching out!",contact_error:"Sending failed. Please check your connection and try again, or contact me directly by email.",contact_config_error:"EmailJS is not configured yet. You can contact me directly by email."},
+ja:{contact_kicker:"お問い合わせ",contact_intro:"プロジェクトやアイデア、協業の可能性についてお話ししましょう。",contact_info_title:"連絡先",contact_email_label:"メール",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"業務用電話",contact_social_title:"こちらでもつながれます",contact_name:"お名前",contact_email:"メールアドレス",contact_subject:"件名",contact_message:"メッセージ",contact_name_placeholder:"お名前",contact_email_placeholder:"you@example.com",contact_subject_placeholder:"ご用件",contact_message_placeholder:"プロジェクトやご相談内容をお聞かせください...",contact_send:"メッセージを送信",contact_sending:"送信中...",contact_success:"メッセージを送信しました。ご連絡ありがとうございます！",contact_error:"送信に失敗しました。接続を確認して再試行するか、メールで直接ご連絡ください。",contact_config_error:"EmailJSはまだ設定されていません。メールで直接ご連絡いただけます。"},
+es:{contact_kicker:"PONTE EN CONTACTO",contact_intro:"Hablemos de tus proyectos, ideas y posibles colaboraciones.",contact_info_title:"Contacto",contact_email_label:"Correo electrónico",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"Teléfono profesional",contact_social_title:"También puedes encontrarme en",contact_name:"Tu nombre",contact_email:"Tu correo electrónico",contact_subject:"Asunto",contact_message:"Tu mensaje",contact_name_placeholder:"Tu nombre",contact_email_placeholder:"tu@ejemplo.com",contact_subject_placeholder:"¿En qué puedo ayudarte?",contact_message_placeholder:"Cuéntame tu proyecto o consulta...",contact_send:"Enviar mensaje",contact_sending:"Enviando...",contact_success:"¡Tu mensaje se ha enviado correctamente! Gracias por contactar.",contact_error:"No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo o escríbeme directamente por correo.",contact_config_error:"EmailJS aún no está configurado. Puedes contactarme directamente por correo."},
+it:{contact_kicker:"METTIAMOCI IN CONTATTO",contact_intro:"Parliamo dei tuoi progetti, delle tue idee e di possibili collaborazioni.",contact_info_title:"Contattami",contact_email_label:"E-mail",contact_linkedin_label:"LinkedIn",contact_github_label:"GitHub",contact_phone_label:"Telefono professionale",contact_social_title:"Mi trovi anche su",contact_name:"Il tuo nome",contact_email:"Il tuo indirizzo e-mail",contact_subject:"Oggetto",contact_message:"Il tuo messaggio",contact_name_placeholder:"Il tuo nome",contact_email_placeholder:"tu@esempio.com",contact_subject_placeholder:"Come posso aiutarti?",contact_message_placeholder:"Parlami del tuo progetto o della tua richiesta...",contact_send:"Invia messaggio",contact_sending:"Invio in corso...",contact_success:"Messaggio inviato correttamente. Grazie per avermi contattato!",contact_error:"Invio non riuscito. Controlla la connessione e riprova oppure contattami direttamente via e-mail.",contact_config_error:"EmailJS non è ancora configurato. Puoi contattarmi direttamente via e-mail."}};
+for(const l in CONTACT_TEXT)Object.assign(L[l],CONTACT_TEXT[l]);
 const press=`Journal du Net|Bâtir une IA qui connaît votre entreprise mieux que personne (tribune)|23/10/2025
 L’Usine Nouvelle|SEI Groupe LKS : Des solutions pragmatiques d’IA industrielles (interview)|04/09/2025
 VoxLog|L’ERP Akolade intègre l’intelligence artificielle et s’enrichit de nouvelles fonctionnalités|28/04/2025
