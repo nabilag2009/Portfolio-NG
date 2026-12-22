@@ -479,7 +479,21 @@ $("#pro").innerHTML=t.pro.map(([a,b,c])=>`<article><h3>${a}</h3><p>${b}</p><p cl
 $("#edu").innerHTML=t.edu.map(x=>`<p>${x}</p>`).join("");
 try{localStorage.setItem("lang",l)}catch(e){}}
 $("#lang").onchange=e=>set(e.target.value);
-$("#f").onsubmit=e=>{e.preventDefault();location.href=`mailto:nabila.guennouni2016@gmail.com?subject=${encodeURIComponent($("#ms").value)}&body=${encodeURIComponent($("#tx").value+"\n\n"+$("#nm").value)}`};
+const EMAILJS_CONFIG={serviceId:"",templateId:"",publicKey:""};
+function contactStatus(message,type){const box=$("#contact-status");box.textContent=message;box.className="contact-status is-"+type;box.hidden=false}
+$("#f").onsubmit=async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),buttonText=button.querySelector("[data-submit-text]"),lang=document.documentElement.lang;
+ if(!form.reportValidity())return;
+ if(!EMAILJS_CONFIG.serviceId||!EMAILJS_CONFIG.templateId||!EMAILJS_CONFIG.publicKey){contactStatus(L[lang].contact_config_error,"info");return}
+ button.disabled=true;buttonText.textContent=L[lang].contact_sending;
+ try{
+  const response=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:EMAILJS_CONFIG.serviceId,template_id:EMAILJS_CONFIG.templateId,user_id:EMAILJS_CONFIG.publicKey,template_params:{from_name:$("#nm").value.trim(),from_email:$("#em").value.trim(),reply_to:$("#em").value.trim(),subject:$("#ms").value.trim(),message:$("#tx").value.trim(),to_name:"Nabila Guennouni"}})});
+  if(!response.ok)throw new Error("EmailJS request failed");
+  form.reset();contactStatus(L[lang].contact_success,"success");
+ }catch(error){contactStatus(L[lang].contact_error,"error")}
+ finally{button.disabled=false;buttonText.textContent=L[document.documentElement.lang].contact_send}
+};
 let s;try{s=localStorage.getItem("lang")}catch(e){}
 set(s||navigator.language.slice(0,2));
 
